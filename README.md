@@ -1,6 +1,6 @@
 # Computer Networks Lab
 
-Start with Windows networking commands, then use Python to look up a domain name, exchange messages and transfer a file. You can run all four experiments on one computer.
+Start with Windows networking commands, then use Python to look up a domain name, exchange messages and transfer a file. You can run all five experiments on one computer.
 
 ## Choose an experiment
 
@@ -10,6 +10,7 @@ Start with Windows networking commands, then use Python to look up a domain name
 | 2 | Find the IPv4 addresses of a domain name | [DNS programs and sample output](EX2/) |
 | 3 | Send a message using UDP and receive a reply | [UDP programs and sample output](EX3/) |
 | 4 | Transfer a file using TCP and check the copy | [TCP programs and sample output](EX4/) |
+| 5 | Compare TCP echo and chat | [Programs and screenshots](EX5/) |
 
 ## 1. Network hardware and troubleshooting
 
@@ -21,7 +22,7 @@ Open the [hardware diagram](EX1/) and identify the network card, switch, router 
 | `ping 127.0.0.1` | Replies show that your computer's local TCP/IP stack is responding. |
 | `nslookup google.com` | Look for the IP addresses returned for the domain. |
 
-## Before you run experiments 2–4
+## Before you run experiments 2–5
 
 1. Download and extract the repository, or use your local copy.
 2. Open **two Command Prompt windows** in the same experiment folder, such as `EX2`. In File Explorer, open the folder, type `cmd` in the address bar and press Enter. Repeat for the second window.
@@ -77,6 +78,17 @@ fc /b sample.txt received_files\sample.txt
 ```
 
 If Windows reports no differences, the two files match byte for byte.
+
+## 5. TCP echo and chat
+
+Open two Command Prompt windows in the same application folder. Start the server first. The client sends the first message in both applications.
+
+| Folder | Server | Client |
+| --- | --- | --- |
+| [Echo](EX5/Echo_Application/) | `python echo_server.py` | `python echo_client.py` |
+| [Chat](EX5/Chat_Application/) | `python chat_server.py` | `python chat_client.py` |
+
+In Echo, the server automatically returns each message. In Chat, alternate between typing in the client and replying in the server. Enter `exit` in the client to end each session. [View all four screenshots](EX5/).
 
 ## Troubleshooting
 
